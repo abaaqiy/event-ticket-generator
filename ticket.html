@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Ticket Generator</title>
+</head>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Page -->
+        <div id="form-page" class="page active-page">
+            <h1>Event Ticket Generator</h1>
+            
+            <div class="generator-form" id="generator-form">
+                <form id="ticket-form" novalidate>
+                    <div class="event-info-tab">
+                        <div class="event-info-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Event Details
+                        </div>
+                        <div class="event-detail">
+                            <div class="event-detail-label">Event:</div>
+                            <div class="event-detail-value">Coding Conference</div>
+                        </div>
+                        <div class="event-detail">
+                            <div class="event-detail-label">Date:</div>
+                            <div class="event-detail-value">12th October 2025</div>
+                        </div>
+                        <div class="event-detail">
+                            <div class="event-detail-label">Location:</div>
+                            <div class="event-detail-value">Oduduwa Hall, Obafemi Awolowo University, Ile Ife, Osun State, Nigeria.</div>
+                        </div>
+                        <div class="event-detail">
+                            <div class="event-detail-label">Time:</div>
+                            <div class="event-detail-value">10:00 AM (WAT)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name" class="required">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required aria-describedby="name-hint name-error">
+                        <div class="form-hint" id="name-hint">Please enter your full name as it should appear on your ticket</div>
+                        <div class="error-message" id="name-error" aria-live="polite"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email address" required aria-describedby="email-hint email-error">
+                        <div class="form-hint" id="email-hint">We'll send your ticket and updates to this address</div>
+                        <div class="error-message" id="email-error" aria-live="polite"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="handle" class="required">Handle/Username</label>
+                        <input type="text" id="handle" placeholder="Enter your handle/username" required aria-describedby="handle-hint handle-error">
+                        <div class="form-hint" id="handle-hint">This will appear on your ticket badge</div>
+                        <div class="error-message" id="handle-error" aria-live="polite"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="avatar">Profile Picture (Optional)</label>
+                        <div class="file-input-container">
+                            <input type="file" id="avatar" class="file-input" accept="image/jpeg, image/png, image/jpg" aria-describedby="avatar-hint avatar-error">
+                            <label for="avatar" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Choose a profile picture (JPEG or PNG, max 2MB)</span>
+                            </label>
+                        </div>
+                        <img id="avatar-preview" class="avatar-preview" alt="Profile picture preview">
+                        <div class="form-hint" id="avatar-hint">Optional: Upload a profile picture for your conference badge</div>
+                        <div class="error-message" id="avatar-error" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="email-updates" checked>
+                            Send me email updates about the event
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="generate-btn">
+                        <i class="fas fa-ticket-alt"></i>
+                        Generate Ticket
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Ticket Display Page -->
+        <div id="ticket-page" class="page">
+            <h1>Your Event Ticket</h1>
+            
+            <div class="ticket-container">
+                <div class="ticket">
+                    <div class="ticket-header">
+                        <h2 id="congrats-text">Congrats, <span id="ticket-name">Attendee</span>!</h2>
+                        <p>Your ticket is ready.</p>
+                    </div>
+                    
+                    <div class="ticket-body">
+                        <div class="ticket-info">
+                            <p>We've emailed your ticket to</p>
+                            <p id="ticket-email" style="font-weight: 600; color: var(--primary-dark);">attendee@example.com</p>
+                            <p>and will send updates in the run up to the event.</p>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="event-details">
+                            <div class="event-name" id="ticket-event">Coding Conference</div>
+                            <div class="event-date-location" id="ticket-date-location">12th October 2025 / Oduduwa Hall, OAU, Ile Ife, Osun State, Nigeria</div>
+                            <div class="event-date-location" id="ticket-time">10:00 AM</div>
+                        </div>
+                        
+                        <div class="attendee-info">
+                            <div class="attendee-details">
+                                <img id="ticket-avatar" class="attendee-avatar" src="" alt="Profile picture">
+                                <div>
+                                    <div class="attendee-name" id="attendee-name">Attendee Name</div>
+                                    <div class="attendee-handle" id="attendee-handle">@username</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-footer">
+                        <p>Present this ticket at the event entrance</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-actions">
+                <h3>Email Options</h3>
+                <div class="actions">
+                    <button class="btn btn-success" id="send-email-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Ticket to Email
+                    </button>
+                    <button class="btn" id="download-ticket-btn">
+                        <i class="fas fa-download"></i>
+                        Download Ticket
+                    </button>
+                </div>
+                <div id="email-status" class="email-status"></div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-secondary" id="print-btn">
+                    <i class="fas fa-print"></i>
+                    Print Ticket
+                </button>
+                <button class="btn" id="new-ticket-btn">
+                    <i class="fas fa-plus"></i>
+                    Create Another Ticket
+                </button>
+            </div>
+            
+            <div class="print-only">
+                This ticket was generated using Event Ticket Generator
+            </div>
+        </div>
+    </div>
+</body>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</html>
